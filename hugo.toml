@@ -23,12 +23,36 @@ hasCJKLanguage         = true
         icon = "brand-github"
 
   [[menu.social]]
-    identifier = "twitter"
-    name       = "Twitter"
-    url        = "https://twitter.com"
+    identifier = "x"
+    name       = "X"
+    url        = "https://x.com"
 
     [menu.social.params]
         icon = "brand-twitter"
+
+  [[menu.social]]
+    identifier = "discord"
+    name       = "Discord"
+    url        = "https://discord.gg/"
+
+    [menu.social.params]
+        icon = "brand-discord"
+
+  [[menu.social]]
+    identifier = "telegram"
+    name       = "Telegram"
+    url        = "https://t.me/"
+
+    [menu.social.params]
+        icon = "brand-telegram"
+
+  [[menu.social]]
+    identifier = "email"
+    name       = "Email"
+    url        = "mailto:example@example.com"
+
+    [menu.social.params]
+        icon = "mail"
 
 [params]
     mainSections   = ["post"]
