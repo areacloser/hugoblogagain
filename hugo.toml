@@ -1,0 +1,88 @@
+baseURL = 'https://yourdomain.com/'
+locale = 'zh-CN'
+title = "Lan Lan's Blog"
+theme = 'stack'
+
+# 站点语言
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+
+# 分页
+paginate = 10
+
+# 输出格式
+[outputs]
+  home = ['HTML']
+  section = ['HTML', 'RSS']
+
+# 菜单配置（顶部导航栏）
+[[menus.main]]
+  name = '首页'
+  url = '/'
+  weight = 1
+
+[[menus.main]]
+  name = '归档'
+  url = '/archives/'
+  weight = 2
+
+[[menus.main]]
+  name = '分类'
+  url = '/categories/'
+  weight = 3
+
+[[menus.main]]
+  name = '标签'
+  url = '/tags/'
+  weight = 4
+
+[[menus.main]]
+  name = '关于'
+  url = '/about/'
+  weight = 5
+
+# Stack 主题参数
+[params]
+  mainSections = ['post']
+  rssFullContent = true
+  SortBy = 'default'
+
+  [params.footer]
+    since = 2026
+    customText = ''
+
+  [params.dateFormat]
+    published = ':date_full'
+    lastUpdated = ':date_full'
+
+  [params.sidebar]
+    compact = false
+    avatar = ''  # 头像图片路径，例如 'img/avatar.png'
+
+  [params.article]
+    headingAnchor = false
+    math = false
+    toc = true
+    readingTime = true
+
+    [params.article.list]
+      showTags = true
+
+    [params.article.license]
+      enabled = true
+      default = '本作品采用 CC BY-NC-SA 4.0 进行许可'
+
+  [params.widgets]
+    homepage = []
+    page = []
+
+  [params.colorScheme]
+    toggle = true
+    default = 'auto'  # auto | light | dark
+
+  [params.imageProcessing]
+    [params.imageProcessing.content]
+      widths = [800, 1600, 2400]
+      enabled = true
+    [params.imageProcessing.thumbnail]
+      enabled = true
