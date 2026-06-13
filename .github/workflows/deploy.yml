@@ -1,16 +1,14 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages & Surge
 
 on:
   push:
     branches: [master]
 
-# 允许 GITHUB_TOKEN 写入 Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# 同一时间只运行一个部署
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -34,10 +32,26 @@ jobs:
           hugo-version: "0.163.1"
           extended: true
 
-      - name: Build
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # --- 构建并部署到 Surge ---
+      - name: Build for Surge
+        run: |
+          hugo --minify --baseURL "https://areacloser2.surge.sh/"
+          mkdir -p public-surge
+          cp -r public/* public-surge/
 
-      - name: Upload artifact
+      - name: Deploy to Surge
+        run: |
+          npm install -g surge
+          surge --project ./public-surge --domain areacloser2.surge.sh \
+            --token ${{ secrets.SURGE_TOKEN }}
+
+      # --- 重新构建并部署到 GitHub Pages ---
+      - name: Build for GitHub Pages
+        run: |
+          rm -rf public
+          hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Upload artifact (GitHub Pages)
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

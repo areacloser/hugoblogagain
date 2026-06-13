@@ -1,4 +1,4 @@
-baseURL                = "http://localhost:1313/"
+baseURL                = "https://areacloser.github.io/"
 locale                 = "zh-CN"
 title                  = "小窝"
 theme                  = "stack"
