@@ -1,6 +1,6 @@
 baseURL                = "https://yourdomain.com/"
 locale                 = "zh-CN"
-title                  = "Lan Lan's Blog"
+title                  = "小窝"
 theme                  = "stack"
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage         = true
@@ -15,12 +15,40 @@ hasCJKLanguage         = true
 [menu]
 
   [[menu.social]]
+    identifier = "bilibili"
+    name       = "Bilibili"
+    url        = "https://space.bilibili.com/1845556279"
+
+    [menu.social.params]
+        icon = "brand-bilibili"
+        newTab = true
+
+  [[menu.social]]
+    identifier = "discord"
+    name       = "Discord"
+    url        = "https://discord.com"
+
+    [menu.social.params]
+        icon = "brand-discord"
+        newTab = true
+
+  [[menu.social]]
     identifier = "github"
     name       = "GitHub"
-    url        = "https://github.com/"
+    url        = "https://github.com/areacloser"
 
     [menu.social.params]
         icon = "brand-github"
+        newTab = true
+
+  [[menu.social]]
+    identifier = "telegram"
+    name       = "Telegram"
+    url        = "https://t.me/areacloser"
+
+    [menu.social.params]
+        icon = "brand-telegram"
+        newTab = true
 
   [[menu.social]]
     identifier = "x"
@@ -29,43 +57,21 @@ hasCJKLanguage         = true
 
     [menu.social.params]
         icon = "brand-twitter"
-
-  [[menu.social]]
-    identifier = "discord"
-    name       = "Discord"
-    url        = "https://discord.gg/"
-
-    [menu.social.params]
-        icon = "brand-discord"
-
-  [[menu.social]]
-    identifier = "telegram"
-    name       = "Telegram"
-    url        = "https://t.me/"
-
-    [menu.social.params]
-        icon = "brand-telegram"
-
-  [[menu.social]]
-    identifier = "email"
-    name       = "Email"
-    url        = "mailto:example@example.com"
-
-    [menu.social.params]
-        icon = "mail"
+        newTab = true
 
 [params]
     mainSections   = ["post"]
     rssFullContent = true
-    favicon        = "img/avatar.png"
+    favicon        = "favicon.png"
     SortBy         = "default"
+    welcomeText    = "你若三冬来，换我一城雪白"
 
     [params.footer]
-        since = 2026
+        since = 2020
 
     [params.sidebar]
-        emoji    = "✏️"
-        subtitle = "记录思考，分享技术，让每一行代码都有温度。"
+        emoji    = "🙌"
+        subtitle = "lanlan2_的个人网站"
         avatar   = "img/avatar.png"
 
     [params.article]

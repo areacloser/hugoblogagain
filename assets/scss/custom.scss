@@ -1,11 +1,173 @@
-/* ===== 自定义样式 - 覆盖 Stack 主题 ===== */
+/* ================================================
+   Custom SCSS — 移植自 areacloser.surge.sh 设计
+   ================================================ */
 
-/* 搜索页：给输入框增加右侧内边距，避免文字被搜索图标按钮遮挡 */
+/* ---------- 配色变量 ---------- */
+:root {
+    --main-top-padding: 30px;
+    --card-border-radius: 15px;
+    --tag-border-radius: 8px;
+    --section-separation: 40px;
+    --article-font-size: 1.8rem;
+    --code-background-color: #f8f8f8;
+    --code-text-color: #e96900;
+}
+:root[data-scheme="dark"] {
+    --code-background-color: #ff6d1b17;
+    --code-text-color: #e96900;
+}
+
+/* ---------- 通用 ---------- */
+a { word-break: break-all; }
+code { word-break: break-all; }
+
+::selection {
+    color: #fff;
+    background: #34495e;
+}
+
+/* ---------- 文章详情 ---------- */
+.article-page .main-article .article-content img {
+    max-width: 96% !important;
+    height: auto !important;
+    border-radius: 8px;
+}
+
+/* ---------- 引用块 ---------- */
+.article-content blockquote {
+    border-left: 6px solid #358b9a1f !important;
+    background: #3a97431f;
+}
+
+/* ---------- 代码高亮 ---------- */
+.highlight {
+    max-width: 102% !important;
+    background-color: var(--pre-background-color);
+    padding: var(--card-padding);
+    position: relative;
+    border-radius: 20px;
+    margin-left: -7px !important;
+    margin-right: -12px;
+    box-shadow: var(--shadow-l1) !important;
+}
+
+[data-scheme="light"] .article-content .highlight { background-color: #f6f6f6; }
+[data-scheme="light"] .chroma { color: #000; background-color: #f6f6f6; }
+
+/* ---------- 文章列表 ---------- */
+.article-list article .article-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+@media (min-width: 768px) {
+    .article-list article .article-image img { height: 200px; }
+}
+@media (min-width: 1280px) {
+    .article-list article .article-image img { height: 305px; }
+}
+
+/* 分类颜色轮换 */
+.article-list article:nth-child(5n+1) .article-category a { background: #8ea885; color: #fff; }
+.article-list article:nth-child(5n+2) .article-category a { background: #df7988; color: #fff; }
+.article-list article:nth-child(5n+3) .article-category a { background: #0177b8; color: #fff; }
+.article-list article:nth-child(5n+4) .article-category a { background: #ffb900; color: #fff; }
+.article-list article:nth-child(5n+5) .article-category a { background: #6b69d6; color: #fff; }
+
+/* ---------- 容器布局 ---------- */
+.main-container {
+    min-height: 100vh;
+    align-items: flex-start;
+    padding: 0 15px;
+    gap: var(--section-separation);
+    padding-top: var(--main-top-padding);
+}
+@media (min-width: 768px) {
+    .main-container { padding: 0 37px; }
+}
+
+/* 容器宽度 */
+@media (min-width: 768px) {
+    .container.extended {
+        max-width: 1024px;
+        --left-sidebar-max-width: 25%;
+        --right-sidebar-max-width: 22% !important;
+    }
+}
+@media (min-width: 1024px) {
+    .container.extended {
+        max-width: 1280px;
+        --left-sidebar-max-width: 20%;
+        --right-sidebar-max-width: 30%;
+    }
+}
+@media (min-width: 1280px) {
+    .container.extended {
+        max-width: 1453px;
+        --left-sidebar-max-width: 15%;
+        --right-sidebar-max-width: 25%;
+    }
+}
+
+/* ---------- 文章列表网格 ---------- */
+.article-list--compact article .article-image img {
+    width: var(--image-size);
+    height: var(--image-size);
+    object-fit: cover;
+    border-radius: 17%;
+}
+
+@media (min-width: 1024px) {
+    .article-list--compact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: none;
+        box-shadow: none;
+        gap: 1rem;
+    }
+    .article-list--compact article {
+        background: var(--card-background);
+        border: none;
+        box-shadow: var(--shadow-l2);
+        margin-bottom: 8px;
+        border-radius: 16px;
+    }
+}
+
+/* 友链 3 列 */
+@media (min-width: 1024px) {
+    .article-list--compact.links {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        background: none;
+        box-shadow: none;
+        gap: 1rem;
+    }
+    .article-list--compact.links article {
+        background: var(--card-background);
+        border: none;
+        box-shadow: var(--shadow-l2);
+        margin-bottom: 8px;
+        border-radius: var(--card-border-radius);
+    }
+    .article-list--compact.links article:nth-child(odd) {
+        margin-right: 8px;
+    }
+}
+
+/* ---------- 欢迎横幅 ---------- */
+.welcome {
+    color: var(--card-text-color-main);
+    background: var(--card-background);
+    box-shadow: var(--shadow-l2);
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* ---------- 搜索页对齐 ---------- */
 .template-search .search-form input {
     padding-inline-end: calc(var(--button-size, 80px) + 10px);
 }
-
-/* 搜索 widget（主页右侧边栏）：同样处理 */
 .search-form.widget input {
     padding-inline-end: calc(var(--button-size, 60px) + 8px);
 }
