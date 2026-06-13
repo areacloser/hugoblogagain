@@ -1,5 +1,5 @@
 ---
-title: 友情链接
+title: 友链
 links:
   - title: GitHub
     description: GitHub 是全球最大的软件开发平台
@@ -9,6 +9,7 @@ links:
     description: 世界上最快的静态网站生成框架
     website: https://gohugo.io
     image: https://gohugo.io/favicon-32x32.png
+slug: "links"
 menu:
     main:
         weight: 5
