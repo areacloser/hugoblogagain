@@ -1,88 +1,110 @@
-baseURL = 'https://yourdomain.com/'
-locale = 'zh-CN'
-title = "Lan Lan's Blog"
-theme = 'stack'
+baseURL                = "https://yourdomain.com/"
+locale                 = "zh-CN"
+title                  = "Lan Lan's Blog"
+theme                  = "stack"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage         = true
 
-# 站点语言
-defaultContentLanguage = 'zh-cn'
-hasCJKLanguage = true
+[pagination]
+    pagerSize = 3
 
-# 分页
-paginate = 10
+[permalinks]
+    post = "/p/:slug/"
+    page = "/:slug/"
 
-# 输出格式
-[outputs]
-  home = ['HTML']
-  section = ['HTML', 'RSS']
+[menu]
 
-# 菜单配置（顶部导航栏）
-[[menus.main]]
-  name = '首页'
-  url = '/'
-  weight = 1
+  [[menu.social]]
+    identifier = "github"
+    name       = "GitHub"
+    url        = "https://github.com/"
 
-[[menus.main]]
-  name = '归档'
-  url = '/archives/'
-  weight = 2
+    [menu.social.params]
+        icon = "brand-github"
 
-[[menus.main]]
-  name = '分类'
-  url = '/categories/'
-  weight = 3
+  [[menu.social]]
+    identifier = "twitter"
+    name       = "Twitter"
+    url        = "https://twitter.com"
 
-[[menus.main]]
-  name = '标签'
-  url = '/tags/'
-  weight = 4
+    [menu.social.params]
+        icon = "brand-twitter"
 
-[[menus.main]]
-  name = '关于'
-  url = '/about/'
-  weight = 5
-
-# Stack 主题参数
 [params]
-  mainSections = ['post']
-  rssFullContent = true
-  SortBy = 'default'
+    mainSections   = ["post"]
+    rssFullContent = true
+    favicon        = "img/avatar.png"
+    SortBy         = "default"
 
-  [params.footer]
-    since = 2026
-    customText = ''
+    [params.footer]
+        since = 2026
 
-  [params.dateFormat]
-    published = ':date_full'
-    lastUpdated = ':date_full'
+    [params.sidebar]
+        emoji    = "✏️"
+        subtitle = "记录思考，分享技术，让每一行代码都有温度。"
+        avatar   = "img/avatar.png"
 
-  [params.sidebar]
-    compact = false
-    avatar = ''  # 头像图片路径，例如 'img/avatar.png'
+    [params.article]
+        headingAnchor = false
+        math          = false
+        readingTime   = true
 
-  [params.article]
-    headingAnchor = false
-    math = false
-    toc = true
-    readingTime = true
+        [params.article.license]
+            enabled = true
+            default = "本作品采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 进行许可"
 
-    [params.article.list]
-      showTags = true
+    [params.widgets]
+        homepage = [
+            { type = "search" },
+            { type = "archives", params = { limit = 5 } },
+            { type = "categories", params = { limit = 10 } },
+            { type = "tag-cloud", params = { limit = 10 } },
+        ]
+        page = [{ type = "toc" }]
 
-    [params.article.license]
-      enabled = true
-      default = '本作品采用 CC BY-NC-SA 4.0 进行许可'
+    [params.comments]
+        enabled  = false
+        provider = "disqus"
 
-  [params.widgets]
-    homepage = []
-    page = []
+    [params.cookies]
+        enabled = false
 
-  [params.colorScheme]
-    toggle = true
-    default = 'auto'  # auto | light | dark
+[markup]
+    [markup.goldmark]
+        [markup.goldmark.extensions]
+            [markup.goldmark.extensions.passthrough]
+                enable = true
 
-  [params.imageProcessing]
-    [params.imageProcessing.content]
-      widths = [800, 1600, 2400]
-      enabled = true
-    [params.imageProcessing.thumbnail]
-      enabled = true
+                [markup.goldmark.extensions.passthrough.delimiters]
+                    block  = [["\\[", "\\]"], ["$$", "$$"]]
+                    inline = [["\\(", "\\)"]]
+
+        [markup.goldmark.renderer]
+            unsafe = true
+
+    [markup.tableOfContents]
+        endLevel   = 4
+        ordered    = true
+        startLevel = 2
+
+    [markup.highlight]
+        noClasses          = false
+        codeFences         = true
+        guessSyntax        = true
+        lineNoStart        = 1
+        lineNos            = true
+        lineNumbersInTable = true
+        tabWidth           = 4
+
+[related]
+    includeNewer = true
+    threshold    = 60
+    toLower      = false
+
+    [[related.indices]]
+        name   = "tags"
+        weight = 100
+
+    [[related.indices]]
+        name   = "categories"
+        weight = 200
