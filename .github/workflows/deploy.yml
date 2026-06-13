@@ -25,6 +25,21 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Debug — list project structure
+        run: |
+          echo "=== Hugo version ==="
+          hugo version || true
+          echo "=== Theme submodule status ==="
+          git submodule status
+          echo "=== Files in layouts/ ==="
+          find layouts/ -type f 2>/dev/null || echo "(none)"
+          echo "=== Files in assets/scss/ ==="
+          find assets/scss -type f 2>/dev/null || echo "(none)"
+          echo "=== Files in i18n/ ==="
+          find i18n -type f 2>/dev/null || echo "(none)"
+          echo "=== Top 5 themes/stack entries ==="
+          ls themes/stack/ 2>/dev/null | head -5 || echo "THEME DIR EMPTY!"
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:

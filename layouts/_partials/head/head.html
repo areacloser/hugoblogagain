@@ -24,7 +24,7 @@
 {{- end -}}
 
 {{- /* Favicon: use absolute path so it works on ALL pages, not just homepage */ -}}
-<link rel="shortcut icon" href="{{ "/favicon.png" | relURL }}" />
+<link rel="shortcut icon" href="{{ "favicon.png" | absURL }}" />
 
 {{- if .Site.Params.cookies.enabled -}}
     {{- partial "cookies/analytics.html" . -}}
