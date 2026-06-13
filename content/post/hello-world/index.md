@@ -4,10 +4,11 @@ description: "我的第一篇博客文章"
 date: 2026-06-13T00:00:00+08:00
 image: ""
 math: false
+author: "Found Not George"
 license: ""
 comments: true
 draft: false
-tags: ["hello", "hugo", "blog"]
+tags: ["测试", "灌水", "日常"]
 categories: ["随笔"]
 ---
 
@@ -17,7 +18,7 @@ categories: ["随笔"]
 
 ### 功能测试
 
-**粗体文字**、*斜体文字*、`行内代码`、
+**粗体文字**、*斜体文字*、`in-line code`、
 
 ```python
 def hello():
