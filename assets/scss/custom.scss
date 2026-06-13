@@ -1,0 +1,11 @@
+/* ===== 自定义样式 - 覆盖 Stack 主题 ===== */
+
+/* 搜索页：给输入框增加右侧内边距，避免文字被搜索图标按钮遮挡 */
+.template-search .search-form input {
+    padding-inline-end: calc(var(--button-size, 80px) + 10px);
+}
+
+/* 搜索 widget（主页右侧边栏）：同样处理 */
+.search-form.widget input {
+    padding-inline-end: calc(var(--button-size, 60px) + 8px);
+}

@@ -11,7 +11,7 @@ links:
     image: https://gohugo.io/favicon-32x32.png
 menu:
     main:
-        weight: -50
+        weight: 5
         params:
             icon: link
 comments: false

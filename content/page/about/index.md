@@ -5,7 +5,8 @@ date: 2026-06-13
 lastmod: 2026-06-13
 menu:
     main:
-        weight: -90
+        name: 关于我
+        weight: 2
         params:
             icon: user
 ---
