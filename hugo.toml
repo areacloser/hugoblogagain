@@ -1,4 +1,4 @@
-baseURL                = "https://areacloser.github.io/hugoblogagain/"
+baseURL                = "http://localhost:1313/"
 locale                 = "zh-CN"
 title                  = "小窝"
 theme                  = "stack"
